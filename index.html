@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Public Speaking Club</title>
+  <style>
+   :root {
+  --primary: #FF2D2D;
+  --secondary: #333;
+  --light: #fff;
+  --text: #333;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.15);
+  --radius: 8px;
+  --transition: all 0.3s ease;
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--light);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   TYPOGRAPHY & UTILITIES
+======================================== */
+h1, h2, h3, h4 {
+  line-height: 1.2;
+}
+
+.section-title,
+.schedule-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: var(--secondary);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--light);
+  color: var(--primary);
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: transparent;
+  color: var(--light);
+  border-color: var(--light);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.btn:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--light);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ========================================
+   HEADER & NAVIGATION
+======================================== */
+header {
+  background-color: var(--primary);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+header.scrolled {
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--light);
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--light);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.nav-links a:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.nav-links a:focus {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.social-icons a {
+  color: var(--light);
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.social-icons a:hover {
+  transform: scale(1.06);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.social-icons a:focus {
+  outline: 2px solid rgba(255,255,255,0.35);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+.hero {
+  background-color: var(--primary);
+  padding: 3rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 300px;
+  color: var(--light);
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.hero-image {
+  flex: 1;
+  min-width: 300px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========================================
+   SECTIONS
+======================================== */
+.section {
+  padding: 3rem 2rem;
+}
+
+.mission {
+  background-color: var(--light);
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.mission p {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--secondary);
+}
+
+.focus-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.focus,
+.timeline {
+  background-color: var(--light);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.focus h2,
+.timeline h2 {
+  color: var(--secondary);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+/* ========================================
+   ANNOUNCEMENTS
+======================================== */
+.announcements {
+  background-color: var(--light);
+  padding: 3rem 2rem;
+}
+
+.announcement-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.announcement-item {
+  background-color: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+}
+
+.announcement-date {
+  color: var(--primary);
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.announcement-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--secondary);
+}
+
+.announcement-content {
+  line-height: 1.6;
+}
+
+/* ========================================
+   COMMITTEE
+======================================== */
+.website-committee {
+  background-color: var(--light);
+  padding: 3rem 2rem;
+}
+
+.committee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.committee-member {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+  text-align: center;
+  padding: 1rem;
+  background: #fff;
+}
+
+.committee-member:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.committee-member img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+.member-name {
+  font-weight: bold;
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+}
+
+.member-role {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* ========================================
+   SCHEDULE / CALENDAR
+======================================== */
+.schedule {
+  background-color: var(--light);
+  padding: 3rem 2rem;
+}
+
+.calendar-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.calendar-month {
+  background-color: var(--light);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid #eee;
+}
+
+.calendar-month h3 {
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #eee;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.calendar-day {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  transition: var(--transition);
+  background-color: #f9f9f9;
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.calendar-day:hover {
+  background-color: rgba(255, 45, 45, 0.06);
+}
+
+.calendar-day.event {
+  background-color: rgba(79, 70, 229, 0.07);
+  font-weight: bold;
+}
+
+.calendar-day.holiday {
+  background-color: rgba(220, 38, 38, 0.06);
+  color: #999;
+  text-decoration: line-through;
+}
+
+.calendar-day.special {
+  background-color: rgba(16, 185, 129, 0.06);
+  font-weight: bold;
+}
+
+.calendar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+
+.dot-blue { background-color: #4F46E5; }
+.dot-green { background-color: #10B981; }
+.dot-yellow { background-color: #F59E0B; }
+.dot-purple { background-color: #7C3AED; }
+.dot-gray { background-color: #6B7280; }
+.dot-brown { background-color: #78350F; }
+.dot-red { background-color: #DC2626; }
+
+.weekday-header {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.75rem;
+  color: var(--primary);
+  background-color: #f0f0f0;
+  border-radius: 4px;
+}
+
+/* ========================================
+   CONTACT
+======================================== */
+.contact {
+  background-color: var(--primary);
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--light);
+}
+
+.contact h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-info {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contact-info p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.95);
+}
+
+.contact-info a {
+  color: var(--light);
+  text-decoration: underline;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.contact-info a:hover {
+  text-decoration: none;
+}
+
+/* ========================================
+   MODALS
+======================================== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal[aria-hidden="false"] {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin-bottom: 1.5rem;
+  color: var(--secondary);
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-modal:hover {
+  color: var(--primary);
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: rotate(90deg);
+}
+
+/* Join Form Styling */
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 45, 45, 0.12);
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+/* Event Modal */
+.event-details {
+  text-align: left;
+  margin-top: 1rem;
+}
+
+.event-details h3 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.event-details p {
+  margin-bottom: 0.5rem;
+}
+
+/* Committee Member Modal */
+.member-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+
+.member-role-modal {
+  color: var(--primary);
+  font-weight: bold;
+  margin-bottom: 1rem;
+  display: block;
+  font-size: 1.1rem;
+}
+
+.member-bio {
+  color: var(--text);
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+footer {
+  background-color: var(--secondary);
+  color: var(--light);
+  text-align: center;
+  padding: 1.5rem 2rem;
+  margin-top: 2rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .section,
+  .mission,
+  .website-committee,
+  .schedule,
+  .contact,
+  .announcements {
+    padding: 2rem 1rem;
+  }
+
+  .section-title,
+  .schedule-title,
+  .contact h2 {
+    font-size: 1.8rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .calendar-container {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-day {
+    height: 28px;
+    font-size: 0.75rem;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+  }
+  
+  header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo" aria-label="Public Speaking Club home">
+      <img src="https://placehold.co/40x40?text=PSC" alt="Public Speaking Club Logo">
+      PUBLIC SPEAKING CLUB
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#mission">Mission</a>
+      <a href="#focus">Club's Focus</a>
+      <a href="#announcements">Announcements</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#committee">Website Committee</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="social-icons" aria-hidden="false">
+      <!-- Email -->
+      <a href="mailto:leeann.reth@bhcc.edu" aria-label="Email" title="Email us">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round" fill="none" />
+          <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Need to boost confidence in Public Speaking? Join the club.</h1>
+      <p>Sign up now and collaborate with fellow members in setting topics for discussions and practicing public speaking!</p>
+      <button class="btn btn-primary" id="joinBtn" aria-haspopup="dialog" aria-controls="joinForm">Join</button>
+    </div>
+    <div class="hero-image" aria-hidden="true">
+      <img src="https://placehold.co/600x400?text=Public+Speaking+Event" alt="Public Speaking Event">
+    </div>
+  </section>
+
+  <section id="mission" class="mission">
+    <h2 class="section-title">Our Mission</h2>
+    <p>We strive to foster confidence and effectiveness in public speaking among members, provide a platform for sharing ideas, and host engaging events such as workshops, competitions, and TEDx-style talks to inspire and educate the college community.</p>
+  </section>
+
+  <section class="section">
+    <div class="focus-timeline">
+      <div id="focus" class="focus">
+        <h2>Club's Focus</h2>
+        <p>The Public Speaking Club is dedicated to helping members develop their communication skills through regular practice sessions, constructive feedback, and interactive workshops. We focus on building confidence, improving delivery techniques, and enhancing content creation for various speaking scenarios.</p>
+      </div>
+      
+      <div id="timeline" class="timeline">
+        <h2>Timeline</h2>
+        <p>Our club operates on a semester-based schedule with monthly themes and weekly meetings. Each semester begins with an orientation session, followed by skill-building workshops, peer practice sessions, and culminates in our annual showcase event where members present their best speeches to the campus community.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="announcements" class="announcements">
+    <h2 class="section-title">Updates & Announcements</h2>
+    <div class="announcement-container">
+      <div class="announcement-item">
+        <div class="announcement-date">October 15, 2025</div>
+        <h3 class="announcement-title">Fall Workshop Series Starting Soon!</h3>
+        <div class="announcement-content">
+          <p>Our fall workshop series will begin next week with sessions on overcoming stage fright, crafting compelling narratives, and using body language effectively. All members are encouraged to attend!</p>
+        </div>
+      </div>
+      
+      <div class="announcement-item">
+        <div class="announcement-date">October 5, 2025</div>
+        <h3 class="announcement-title">Annual Speech Competition Registration Open</h3>
+        <div class="announcement-content">
+          <p>Registration for our annual speech competition is now open! Participants will have 5-7 minutes to deliver their speech on the theme "Voices of Change." Prizes will be awarded to the top three speakers.</p>
+        </div>
+      </div>
+      
+      <div class="announcement-item">
+        <div class="announcement-date">September 28, 2025</div>
+        <h3 class="announcement-title">Welcome New Members!</h3>
+        <div class="announcement-content">
+          <p>A warm welcome to all our new members who joined during orientation week! We're excited to have you in our community and look forward to helping you develop your public speaking skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" class="schedule">
+    <h2 class="schedule-title">Activity Calendar Fall 2025</h2>
+    <div class="calendar-container">
+      <div class="calendar-month" aria-label="October 2025">
+        <h3>October</h3>
+        <div class="calendar-grid" id="october-calendar" role="grid" aria-readonly="true">
+          <!-- Calendar days will be generated by JavaScript -->
+        </div>
+      </div>
+      
+      <div class="calendar-month" aria-label="November 2025">
+        <h3>November</h3>
+        <div class="calendar-grid" id="november-calendar" role="grid" aria-readonly="true">
+          <!-- Calendar days will be generated by JavaScript -->
+        </div>
+      </div>
+      
+      <div class="calendar-month" aria-label="December 2025">
+        <h3>December</h3>
+        <div class="calendar-grid" id="december-calendar" role="grid" aria-readonly="true">
+          <!-- Calendar days will be generated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="committee" class="website-committee">
+    <h2 class="section-title">Website Committee</h2>
+    <div class="committee-grid">
+      <div class="committee-member" data-member="1" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://placehold.co/300x200?" alt="name and lastname">
+        <div class="member-name">name and lastname</div>
+        <div class="member-role">President</div>
+      </div>
+      <div class="committee-member" data-member="2" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://placehold.co/300x200?" alt="name and lastname">
+        <div class="member-name">name and lastname</div>
+        <div class="member-role">Vice President</div>
+      </div>
+      <div class="committee-member" data-member="3" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://placehold.co/300x200?" alt="name and lastname">
+        <div class="member-name">name and lastname</div>
+        <div class="member-role">Workshop Coordinator</div>
+      </div>
+      <div class="committee-member" data-member="4" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://placehold.co/300x200?" alt="name and lastname">
+        <div class="member-name">name and lastname</div>
+        <div class="member-role">Social Media Manager</div>
+      </div>
+      <div class="committee-member" data-member="5" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://placehold.co/300x200?" alt="name and lastname">
+        <div class="member-name">name and lastname</div>
+        <div class="member-role">Treasurer</div>
+      </div>
+      <div class="committee-member" data-member="6" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://placehold.co/300x200?" alt="name and lastname">
+        <div class="member-name">name and lastname</div>
+        <div class="member-role">Event Coordinator</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-info">
+      <p>Email us at: <a href="mailto:leeann.reth@bhcc.edu">leeann.reth@bhcc.edu</a> / <a href="mailto:vichet.lim@bhcc.edu">vichet.lim@bhcc.edu</a></p>
+      <p>Join us on Microsoft Teams:</p>
+      <p>Website Link: <a href="#" aria-label="Public Speaking Club website">www.publicspeakingclub.com</a></p>
+      <!-- button to open committee contact modal -->
+      <p style="margin-top:1rem;"><button class="btn" id="contactBtn" aria-haspopup="dialog" aria-controls="contactModal">Contact Website Committee</button></p>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Public Speaking Club. All rights reserved.</p>
+  </footer>
+
+  <!-- Join Form Modal -->
+  <div class="modal" id="joinForm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="modal-content">
+      <button class="close-modal" data-close aria-label="Close join form">&times;</button>
+      <h2 id="joinTitle">Join Public Speaking Club</h2>
+      <form id="membershipForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+          <label for="experience">Public Speaking Experience</label>
+          <select id="experience" name="experience">
+            <option value="none">None</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Committee Modal -->
+  <div class="modal" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-content">
+      <button class="close-modal" data-close aria-label="Close contact modal">&times;</button>
+      <h2 id="contactTitle">Contact Website Committee</h2>
+      <form id="committeeForm">
+        <div class="form-group">
+          <label for="contactName">Full Name</label>
+          <input type="text" id="contactName" name="contactName" required>
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email Address</label>
+          <input type="email" id="contactEmail" name="contactEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="cancelContactBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Details Modal -->
+  <div class="modal" id="eventModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+    <div class="modal-content">
+      <button class="close-modal" data-close aria-label="Close event modal">&times;</button>
+      <h2 id="eventTitle">Event Details</h2>
+      <div class="event-details" id="eventDetails">
+        <!-- Event details will be filled by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Committee Member Modal -->
+  <div class="modal" id="memberModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="memberName">
+    <div class="modal-content">
+      <button class="close-modal" data-close aria-label="Close member modal">&times;</button>
+      <h2 id="memberName">Committee Member</h2>
+      <img id="memberImage" src="" alt="Committee Member" class="member-image">
+      <span id="memberRole" class="member-role-modal">Role</span>
+      <p id="memberBio" class="member-bio">Bio information will appear here.</p>
+    </div>
+  </div>
+
+  <script>
+    /* -------------------------
+       Utility: Modal open/close helpers
+       - uses aria-hidden attribute for accessibility
+       - overlay click and Escape key will close
+    ------------------------- */
+    function openModal(modal) {
+      if (!modal) return;
+      modal.setAttribute('aria-hidden', 'false');
+      // move focus to the first focusable element
+      const focusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (focusable) focusable.focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(modal) {
+      if (!modal) return;
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // Close buttons & overlay clicks
+    document.querySelectorAll('.modal').forEach(modal => {
+      // overlay click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+      // close buttons inside modal (data-close)
+      modal.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(modal));
+      });
+    });
+
+    // Close on Escape
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal[aria-hidden="false"]').forEach(m => closeModal(m));
+      }
+    });
+
+    /* -------------------------
+       Smooth scrolling for internal nav anchors
+    ------------------------- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (!targetId || targetId === '#') return; // allow links that are just '#'
+        // Prevent default only for internal anchors that exist on page
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          const topPos = Math.max(0, targetElement.offsetTop - 80);
+          window.scrollTo({ top: topPos, behavior: 'smooth' });
+          // update focus for accessibility
+          targetElement.setAttribute('tabindex', '-1');
+          targetElement.focus({ preventScroll: true });
+        }
+      });
+    });
+
+    /* -------------------------
+       Join modal wiring
+    ------------------------- */
+    const joinBtn = document.getElementById('joinBtn');
+    const joinFormModal = document.getElementById('joinForm');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const membershipForm = document.getElementById('membershipForm');
+
+    if (joinBtn && joinFormModal) {
+      joinBtn.addEventListener('click', () => openModal(joinFormModal));
+    }
+    if (cancelBtn && joinFormModal) {
+      cancelBtn.addEventListener('click', () => closeModal(joinFormModal));
+    }
+    if (membershipForm) {
+      membershipForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Here you can replace with AJAX or other submit logic
+        alert('Thank you for your interest! We will contact you soon.');
+        closeModal(joinFormModal);
+        membershipForm.reset();
+      });
+    }
+
+    /* -------------------------
+       Contact committee modal wiring
+    ------------------------- */
+    const contactBtn = document.getElementById('contactBtn');
+    const contactModal = document.getElementById('contactModal');
+    const cancelContactBtn = document.getElementById('cancelContactBtn');
+    const committeeForm = document.getElementById('committeeForm');
+
+    if (contactBtn && contactModal) {
+      contactBtn.addEventListener('click', () => openModal(contactModal));
+    }
+    if (cancelContactBtn && contactModal) {
+      cancelContactBtn.addEventListener('click', () => closeModal(contactModal));
+    }
+    if (committeeForm) {
+      committeeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for your message! We will get back to you soon.');
+        closeModal(contactModal);
+        committeeForm.reset();
+      });
+    }
+
+    /* -------------------------
+       Event Modal wiring
+    ------------------------- */
+    const eventModal = document.getElementById('eventModal');
+    const eventTitle = document.getElementById('eventTitle');
+    const eventDetails = document.getElementById('eventDetails');
+
+    // Close handled by generic close logic above
+
+    /* -------------------------
+       Committee members modal
+    ------------------------- */
+    const memberModal = document.getElementById('memberModal');
+    const memberNameEl = document.getElementById('memberName');
+    const memberImage = document.getElementById('memberImage');
+    const memberRole = document.getElementById('memberRole');
+    const memberBio = document.getElementById('memberBio');
+
+    const committeeMembers = {
+      1: {
+        name: "Name and lastname",
+        role: "President",
+        bio: "about you.",
+        image: "https://placehold.co/600x400?"
+      },
+      2: {
+        name: "name and lastname",
+        role: "Vice President",
+        bio: "about you.",
+        image: "https://placehold.co/600x400?"
+      },
+      3: {
+        name: "Name and lastname",
+        role: "Workshop Coordinator",
+        bio: "about you.",
+        image: "https://placehold.co/600x400?"
+      },
+      4: {
+        name: "Name and lastname",
+        role: "Social Media Manager",
+        bio: "about you.",
+        image: "https://placehold.co/600x400?"
+      },
+      5: {
+        name: "Name and lastname",
+        role: "Treasurer",
+        bio: "about you.",
+        image: "https://placehold.co/600x400?"
+      },
+      6: {
+        name: "Name and lastname",
+        role: "Event Coordinator",
+        bio: "about you.",
+        image: "https://placehold.co/600x400?"
+      }
+    };
+
+    document.querySelectorAll('.committee-member').forEach(member => {
+      // allow click and Enter/Space activation
+      member.addEventListener('click', () => showMemberModal(member));
+      member.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showMemberModal(member);
+        }
+      });
+    });
+
+    function showMemberModal(memberEl) {
+      const memberId = memberEl.getAttribute('data-member');
+      const data = committeeMembers[memberId];
+      if (!data) return;
+      memberNameEl.textContent = data.name;
+      memberRole.textContent = data.role;
+      memberBio.textContent = data.bio;
+      memberImage.src = data.image;
+      memberImage.alt = data.name;
+      openModal(memberModal);
+    }
+
+    /* -------------------------
+       Calendar: generate calendars Oct/Nov/Dec 2025
+       - improved minor checks and handlers
+    ------------------------- */
+    function generateCalendar(containerId, month, year) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      // Weekday headers
+      const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      weekdays.forEach(day => {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'weekday-header';
+        dayElement.textContent = day;
+        container.appendChild(dayElement);
+      });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      // Empty cells before first day
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.className = 'calendar-day';
+        emptyDay.setAttribute('aria-hidden', 'true');
+        container.appendChild(emptyDay);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        dayElement.tabIndex = 0;
+        dayElement.textContent = day;
+
+        const date = new Date(year, month, day);
+        const dayOfWeek = date.getDay();
+
+        // Helper to attach a dot and click handler
+        function addDotAndHandler(colorClass, title, detailsHtml) {
+          const dot = document.createElement('div');
+          dot.className = `calendar-dot ${colorClass}`;
+          dayElement.appendChild(dot);
+          dayElement.addEventListener('click', () => {
+            eventTitle.textContent = title;
+            eventDetails.innerHTML = detailsHtml;
+            openModal(eventModal);
+          });
+          dayElement.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              eventTitle.textContent = title;
+              eventDetails.innerHTML = detailsHtml;
+              openModal(eventModal);
+            }
+          });
+        }
+
+        // Regular meetings every Wednesday (3)
+        if (dayOfWeek === 3 && !(month === 10 && day === 11) && !(month === 11 && day > 18)) {
+          dayElement.classList.add('event');
+          addDotAndHandler('dot-blue',
+            `Weekly Meeting - ${month + 1}/${day}/${year}`,
+            `<h3>Weekly Club Meeting</h3>
+             <p><strong>Date:</strong> ${month + 1}/${day}/${year}</p>
+             <p><strong>Time:</strong> 3:45pm - 4:45pm</p>
+             <p><strong>Location:</strong> Student Center, Room 203</p>
+             <p><strong>Description:</strong> Join us for our regular weekly meeting where we practice public speaking skills, give and receive feedback, and work on improving our communication abilities.</p>`
+          );
+        }
+
+        // Veterans Day (Nov 11)
+        if (month === 10 && day === 11) {
+          dayElement.classList.add('holiday');
+          addDotAndHandler('dot-red',
+            `Veterans Day - ${month + 1}/${day}/${year}`,
+            `<h3>Veterans Day - No Classes</h3>
+             <p><strong>Date:</strong> ${month + 1}/${day}/${year}</p>
+             <p><strong>Description:</strong> College is closed in observance of Veterans Day. No classes or club meetings today.</p>`
+          );
+        }
+
+        // Thanksgiving break (Nov 27-30)
+        if (month === 10 && day >= 27 && day <= 30) {
+          dayElement.classList.add('holiday');
+          addDotAndHandler('dot-red',
+            `Thanksgiving Break - ${month + 1}/${day}/${year}`,
+            `<h3>Thanksgiving Break - No Classes</h3>
+             <p><strong>Date:</strong> ${month + 1}/${day}/${year}</p>
+             <p><strong>Description:</strong> College is closed for Thanksgiving break. No classes or club meetings today.</p>`
+          );
+        }
+
+        // Last day of semester (Dec 18)
+        if (month === 11 && day === 18) {
+          dayElement.classList.add('special');
+          addDotAndHandler('dot-green',
+            `Last Meeting - ${month + 1}/${day}/${year}`,
+            `<h3>Last Meeting of Fall Semester</h3>
+             <p><strong>Date:</strong> ${month + 1}/${day}/${year}</p>
+             <p><strong>Time:</strong> 3:45pm - 4:45pm</p>
+             <p><strong>Location:</strong> Student Center, Room 203</p>
+             <p><strong>Description:</strong> This is our final meeting of the Fall 2025 semester. Join us for a special session where members will showcase their progress and we'll celebrate our achievements together.</p>`
+          );
+        }
+
+        // No meetings after December 18
+        if (month === 11 && day > 18) {
+          dayElement.classList.add('holiday');
+          addDotAndHandler('dot-red',
+            `No Meeting - ${month + 1}/${day}/${year}`,
+            `<h3>No Club Meeting</h3>
+             <p><strong>Date:</strong> ${month + 1}/${day}/${year}</p>
+             <p><strong>Description:</strong> The Fall 2025 semester has ended. No club meetings until the Spring semester begins.</p>`
+          );
+        }
+
+        // If no special handler attached, show default on click
+        if (!dayElement.onmousedown && !dayElement.classList.contains('event') && !dayElement.classList.contains('holiday') && !dayElement.classList.contains('special')) {
+          dayElement.addEventListener('click', () => {
+            eventTitle.textContent = `${month + 1}/${day}/${year}`;
+            eventDetails.innerHTML = `<p>No scheduled events for this date.</p>`;
+            openModal(eventModal);
+          });
+          dayElement.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              eventTitle.textContent = `${month + 1}/${day}/${year}`;
+              eventDetails.innerHTML = `<p>No scheduled events for this date.</p>`;
+              openModal(eventModal);
+            }
+          });
+        }
+
+        container.appendChild(dayElement);
+      }
+    }
+
+    // Generate calendars (months are zero-indexed: 9=Oct, 10=Nov, 11=Dec)
+    generateCalendar('october-calendar', 9, 2025);
+    generateCalendar('november-calendar', 10, 2025);
+    generateCalendar('december-calendar', 11, 2025);
+
+    /* -------------------------
+       Header shadow on scroll
+    ------------------------- */
+    const header = document.querySelector('header');
+    if (header) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    }
+
+    /* -------------------------
+      Small enhancement: trap focus inside modal when open (simple)
+      - keeps keyboard users from tabbing behind modal
+    ------------------------- */
+    document.addEventListener('focusin', (e) => {
+      const openModalEl = document.querySelector('.modal[aria-hidden="false"]');
+      if (!openModalEl) return;
+      if (!openModalEl.contains(e.target)) {
+        // move focus back to modal
+        const focusable = openModalEl.querySelector('button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (focusable) focusable.focus();
+      }
+    });
+  </script>
+</body>
+</html>
